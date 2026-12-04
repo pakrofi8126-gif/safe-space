@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="forest" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verse &amp; Stillness — Poetry</title>
+
+  <!-- Editorial & UI Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- High-Star Interactive Libraries (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <!-- Top App Header (hidden on Welcome screen) -->
+  <header id="top-header" class="top-header hidden">
+    <button id="brand-btn" class="brand-btn" type="button" aria-label="Go to Welcome">
+      <svg class="leaf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M12 21c0-7 4-12 9-15-5 1-9 4-9 10 0-6-4-9-9-10 5 3 9 8 9 15Z" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="header-title">Verse &amp; Stillness</span>
+    </button>
+
+    <div class="header-actions">
+      <button id="font-size-btn" class="icon-pill" type="button" title="Cycle font size">A+</button>
+      <button id="theme-btn" class="icon-pill" type="button" title="Switch reading theme">Theme</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- 1. Welcome / Cover View -->
+    <section id="welcome-view" class="view welcome-view">
+      <div class="glass-card welcome-card">
+        <div class="emblem-wrap">
+          <svg class="emblem-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M24 40C24 26 31 17 41 11C31 13 24 19 24 31C24 19 17 13 7 11C17 17 24 26 24 40Z" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 14V40" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 id="welcome-title" class="editorial-title">Verse &amp; Stillness</h1>
+        <p id="welcome-subtitle" class="welcome-subtitle">Quiet Words for Loud Days</p>
+        <p id="welcome-tagline" class="welcome-tagline">
+          Collected poems.<br />
+          Spoken readings.<br />
+          Shared in stillness.
+        </p>
+        <button id="start-reading-btn" class="sage-pill-btn" type="button">
+          <span>Start Reading</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Library / Home View -->
+    <section id="library-view" class="view library-view hidden">
+      <div class="search-row">
+        <div class="search-box glass-subtle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input id="search-input" type="search" placeholder="Search poems, moods, or lines..." autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- Featured Hero Card -->
+      <article id="featured-card" class="glass-card featured-card"></article>
+
+      <!-- Category Filter Pills -->
+      <div id="category-bar" class="category-bar" role="tablist" aria-label="Poem categories"></div>
+
+      <!-- Section Heading -->
+      <div class="section-head">
+        <h2 id="list-heading">All Poems</h2>
+        <span id="poem-count" class="muted-count"></span>
+      </div>
+
+      <!-- Poems Grid -->
+      <div id="poems-grid" class="poems-grid"></div>
+      <p id="empty-state" class="empty-state hidden">No poems match your search yet.</p>
+    </section>
+
+    <!-- 3. Single Poem Reading View -->
+    <section id="reader-view" class="view reader-view hidden">
+      <div class="reader-topbar">
+        <button id="back-btn" class="circle-icon-btn" type="button" aria-label="Back to poems">
+          &larr;
+        </button>
+        <div class="reader-topbar-actions">
+          <button id="reader-save-btn" class="circle-icon-btn" type="button" aria-label="Save poem">
+            &#9825;
+          </button>
+          <button id="copy-link-btn" class="sage-outline-btn" type="button">
+            Copy Link
+          </button>
+        </div>
+      </div>
+
+      <article class="glass-card reader-card">
+        <div class="poem-meta-row">
+          <span id="reader-category" class="meta-pill"></span>
+          <span id="reader-date" class="meta-text"></span>
+          <span id="reader-readtime" class="meta-text"></span>
+        </div>
+
+        <h1 class="reader-title"><span id="reader-title-typed"></span></h1>
+        <p id="reader-epigraph" class="reader-epigraph hidden"></p>
+
+        <!-- Spoken-Word Audio Player Bar -->
+        <div id="audio-player" class="audio-player glass-subtle">
+          <button id="audio-play-btn" class="audio-play-btn" type="button" aria-label="Play poem audio">
+            &#9654;
+          </button>
+          <div class="audio-info">
+            <div class="audio-label-row">
+              <span id="audio-mode-label" class="audio-mode-label">Listen to Poem</span>
+              <span id="audio-time" class="audio-time">0:00</span>
+            </div>
+            <div class="audio-track">
+              <div id="audio-progress" class="audio-progress"></div>
+            </div>
+          </div>
+          <button id="audio-stop-btn" class="audio-stop-btn hidden" type="button" title="Stop audio">
+            &#9632;
+          </button>
+        </div>
+
+        <!-- Poem Stanzas -->
+        <div id="poem-body" class="poem-body"></div>
+
+        <!-- Interactive Poet Margin Note (for Rough Notation highlights) -->
+        <div id="margin-note-box" class="margin-note-box glass-subtle hidden" role="status">
+          <div class="margin-note-head">
+            <span>Poet's Note</span>
+            <button id="close-note-btn" type="button" aria-label="Close note">&times;</button>
+          </div>
+          <p id="margin-note-text"></p>
+        </div>
+
+        <!-- Previous / Next Navigation -->
+        <div class="poem-nav-row">
+          <button id="prev-poem-btn" class="nav-pill-btn" type="button">&larr; Previous</button>
+          <button id="next-poem-btn" class="nav-pill-btn" type="button">Next &rarr;</button>
+        </div>
+      </article>
+
+      <!-- Visible Reader Comments Section -->
+      <section id="comments-card" class="glass-card comments-card" aria-label="Reader Comments">
+        <div class="comments-head">
+          <h2>Reader Comments &amp; Reflections</h2>
+          <span class="meta-pill">Community</span>
+        </div>
+        <div id="comments-mount" class="comments-mount"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Floating Bottom Navigation Bar -->
+  <nav id="bottom-nav" class="bottom-nav glass-card hidden" aria-label="Main navigation">
+    <button class="bottom-nav-item active" data-tab="home" type="button">
+      <span class="nav-glyph">&#8962;</span>
+      <span>Home</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="poems" type="button">
+      <span class="nav-glyph">&#9998;</span>
+      <span>Poems</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="audio" type="button">
+      <span class="nav-glyph">&#9835;</span>
+      <span>Audio</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="saved" type="button">
+      <span class="nav-glyph">&#9825;</span>
+      <span>Saved</span>
+    </button>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status">Link copied!</div>
+
+  <!-- High-Star Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="https://unpkg.com/rough-notation/lib/rough-notation.iife.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+
+  <!-- Your Poems & App Logic -->
+  <script src="poems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
